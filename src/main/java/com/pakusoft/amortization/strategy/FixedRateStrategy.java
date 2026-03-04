@@ -1,4 +1,14 @@
 package com.pakusoft.amortization.strategy;
 
-public class FixedRateStrategy {
+import com.pakusoft.amortization.model.AmortizationRow;
+import com.pakusoft.amortization.model.MortgageDetails;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class FixedRateStrategy implements AmortizationStrategy {
+    @Override
+    public List<AmortizationRow> calculate(MortgageDetails md) {
+        return new ArrayList<AmortizationRow>();
+    }
 }
