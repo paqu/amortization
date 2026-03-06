@@ -1,10 +1,15 @@
 package com.pakusoft.amortization.strategy;
 
 import com.pakusoft.amortization.model.AmortizationRow;
-import com.pakusoft.amortization.model.MortgageDetails;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface AmortizationStrategy {
-    List<AmortizationRow> calculate(MortgageDetails md);
+
+    public List<AmortizationRow> generateAmortizationSchedule(
+            BigDecimal principal,
+            BigDecimal annualRate,
+            int termInYear
+            );
 }
