@@ -8,8 +8,8 @@ import java.util.List;
 public interface AmortizationStrategy {
 
     public List<AmortizationRow> generateAmortizationSchedule(
-            BigDecimal principal,
-            BigDecimal annualRate,
-            int termInYear
+            BigDecimal loanPrincipal,
+            BigDecimal annualInterestRate,
+            int loanTermYears
             );
 }
