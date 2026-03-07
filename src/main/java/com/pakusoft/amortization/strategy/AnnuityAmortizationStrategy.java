@@ -10,10 +10,7 @@ import java.util.List;
 
 
 
-public class AnnuityAmortizationStrategy implements AmortizationStrategy {
-    private static final MathContext MC = new MathContext(16, RoundingMode.HALF_UP);
-
-    private static final int CURRENCY_SCALE = 4;
+public class AnnuityAmortizationStrategy extends AmortizationStrategy {
 
     @Override
     public List<AmortizationRow> generateAmortizationSchedule(BigDecimal loanPrincipal, BigDecimal annualInterestRate, int loanTermYears) {
@@ -81,9 +78,6 @@ public class AnnuityAmortizationStrategy implements AmortizationStrategy {
         return round(payment);
     }
 
-    private static BigDecimal round(BigDecimal value) {
-        return value.setScale(CURRENCY_SCALE, RoundingMode.HALF_UP);
-    }
 
 }
 
