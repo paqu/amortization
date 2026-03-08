@@ -1,6 +1,7 @@
 package com.pakusoft.amortization;
 
-import com.pakusoft.amortization.calculator.AmortizationCalculator;
+import com.pakusoft.amortization.application.port.in.GenerateAmortizationScheduleUseCase;
+import com.pakusoft.amortization.application.usecase.GenerateAmortizationSchedule;
 import com.pakusoft.amortization.domain.model.AmortizationRow;
 import com.pakusoft.amortization.domain.model.AmortizationType;
 import com.pakusoft.amortization.domain.model.LoanDetails;
@@ -22,9 +23,9 @@ public class App
                 20,
                 AmortizationType.ANNUITY
         );
+        GenerateAmortizationScheduleUseCase amortizationCalculator = new GenerateAmortizationSchedule();
 
-        AmortizationCalculator service = new AmortizationCalculator();
-        List<AmortizationRow> annuitySchedule = service.generateSchedule(loan);
+        List<AmortizationRow> annuitySchedule = amortizationCalculator.generateSchedule(loan);
 
 
 

@@ -1,6 +1,7 @@
 package com.pakusoft.amortization;
 
-import com.pakusoft.amortization.calculator.AmortizationCalculator;
+import com.pakusoft.amortization.application.port.in.GenerateAmortizationScheduleUseCase;
+import com.pakusoft.amortization.application.usecase.GenerateAmortizationSchedule;
 import com.pakusoft.amortization.domain.model.AmortizationRow;
 import com.pakusoft.amortization.domain.model.AmortizationType;
 import com.pakusoft.amortization.domain.model.LoanDetails;
@@ -14,8 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class AmortizationCalculatorTest {
 
-    private final AmortizationCalculator amortizationCalculator = new AmortizationCalculator();
-
+    private final GenerateAmortizationScheduleUseCase amortizationCalculator = new GenerateAmortizationSchedule();
     @Test
     void testAnnuityScheduleTotalPrincipal() {
         LoanDetails loan = new LoanDetails(
