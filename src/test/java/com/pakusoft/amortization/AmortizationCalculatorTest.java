@@ -1,7 +1,9 @@
 package com.pakusoft.amortization;
 
 import com.pakusoft.amortization.calculator.AmortizationCalculator;
-import com.pakusoft.amortization.model.*;
+import com.pakusoft.amortization.domain.model.AmortizationRow;
+import com.pakusoft.amortization.domain.model.AmortizationType;
+import com.pakusoft.amortization.domain.model.LoanDetails;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;

@@ -1,9 +1,9 @@
 package com.pakusoft.amortization;
 
 import com.pakusoft.amortization.calculator.AmortizationCalculator;
-import com.pakusoft.amortization.model.AmortizationRow;
-import com.pakusoft.amortization.model.AmortizationType;
-import com.pakusoft.amortization.model.LoanDetails;
+import com.pakusoft.amortization.domain.model.AmortizationRow;
+import com.pakusoft.amortization.domain.model.AmortizationType;
+import com.pakusoft.amortization.domain.model.LoanDetails;
 
 import java.math.BigDecimal;
 import java.util.List;

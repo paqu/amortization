@@ -1,8 +1,8 @@
 package com.pakusoft.amortization.calculator;
 
 import com.pakusoft.amortization.strategy.AmortizationStrategy;
-import com.pakusoft.amortization.model.AmortizationRow;
-import com.pakusoft.amortization.model.LoanDetails;
+import com.pakusoft.amortization.domain.model.AmortizationRow;
+import com.pakusoft.amortization.domain.model.LoanDetails;
 
 import java.util.List;
 

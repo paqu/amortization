@@ -1,4 +1,6 @@
-package com.pakusoft.amortization.model;
+package com.pakusoft.amortization.domain.model;
+
+import com.pakusoft.amortization.domain.model.AmortizationType;
 
 import java.math.BigDecimal;
 
