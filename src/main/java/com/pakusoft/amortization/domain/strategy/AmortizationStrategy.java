@@ -1,4 +1,4 @@
-package com.pakusoft.amortization.strategy;
+package com.pakusoft.amortization.domain.strategy;
 
 import com.pakusoft.amortization.domain.model.AmortizationRow;
 
