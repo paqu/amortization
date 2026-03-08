@@ -1,12 +1,14 @@
-package com.pakusoft.amortization.calculator;
+package com.pakusoft.amortization.application.usecase;
 
+import com.pakusoft.amortization.application.port.in.GenerateAmortizationScheduleUseCase;
+import com.pakusoft.amortization.domain.model.*;
 import com.pakusoft.amortization.domain.strategy.AmortizationStrategy;
-import com.pakusoft.amortization.domain.model.AmortizationRow;
-import com.pakusoft.amortization.domain.model.LoanDetails;
 
 import java.util.List;
 
-public class AmortizationCalculator {
+public class GenerateAmortizationSchedule implements GenerateAmortizationScheduleUseCase {
+
+    @Override
     public List<AmortizationRow> generateSchedule(LoanDetails loan) {
         AmortizationStrategy strategy = loan.amortizationType().getStrategy();
         return strategy.generateAmortizationSchedule(
@@ -16,6 +18,3 @@ public class AmortizationCalculator {
         );
     }
 }
-
-
-
