@@ -45,7 +45,7 @@ public class App
         for (AmortizationRow row : schedule) {
             System.out.printf("%4d | %12.4f | %12.4f | %10.4f | %12.4f | %12.4f | %n",
                     row.period(),
-                    row.openingBalance(),
+                    row.beginningBalance(),
                     row.payment(),
                     row.interestPayment(),
                     row.principalPayment(),
