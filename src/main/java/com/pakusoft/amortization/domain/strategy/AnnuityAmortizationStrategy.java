@@ -1,7 +1,7 @@
 package com.pakusoft.amortization.domain.strategy;
 
 import com.pakusoft.amortization.domain.model.AmortizationRow;
-import com.pakusoft.amortization.domain.strategy.AmortizationStrategy;
+import com.pakusoft.amortization.domain.model.AmortizationSchedule;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -12,12 +12,13 @@ import java.util.List;
 public class AnnuityAmortizationStrategy extends AmortizationStrategy {
 
     @Override
-    public List<AmortizationRow> generateAmortizationSchedule(BigDecimal loanPrincipal, BigDecimal annualInterestRate, int loanTermYears) {
+    public AmortizationSchedule generateAmortizationSchedule(BigDecimal loanPrincipal, BigDecimal annualInterestRate, int loanTermYears) {
         int totalPayments = loanTermYears * 12;
         BigDecimal monthlyInterestRate = annualInterestRate.divide(BigDecimal.valueOf(12), MC);
         BigDecimal monthlyPayment = computeAnnuityPayment(loanPrincipal, monthlyInterestRate, totalPayments);
 
-        List<AmortizationRow> schedule = new ArrayList<>(totalPayments);
+        List<AmortizationRow> rows = new ArrayList<>(totalPayments);
+        AmortizationSchedule schedule = new AmortizationSchedule(rows);
         BigDecimal remainingBalance = loanPrincipal;
 
         for (int period = 1; period <= totalPayments; period++) {
@@ -43,7 +44,7 @@ public class AnnuityAmortizationStrategy extends AmortizationStrategy {
 
             // 3. new balance
             BigDecimal endingBalance = round(openingBalance.subtract(principalPayment, MC));
-            schedule.add(new AmortizationRow(
+            schedule.rows().add(new AmortizationRow(
                     period,
                     openingBalance,
                     payment,

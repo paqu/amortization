@@ -3,6 +3,7 @@ package com.pakusoft.amortization;
 import com.pakusoft.amortization.application.port.in.GenerateAmortizationScheduleUseCase;
 import com.pakusoft.amortization.application.usecase.GenerateAmortizationSchedule;
 import com.pakusoft.amortization.domain.model.AmortizationRow;
+import com.pakusoft.amortization.domain.model.AmortizationSchedule;
 import com.pakusoft.amortization.domain.model.AmortizationType;
 import com.pakusoft.amortization.domain.model.LoanDetails;
 import org.junit.jupiter.api.Test;
@@ -25,9 +26,9 @@ class AmortizationCalculatorTest {
                 AmortizationType.ANNUITY
         );
 
-        List<AmortizationRow> schedule = amortizationCalculator.generateSchedule(loan);
+        AmortizationSchedule schedule = amortizationCalculator.generateSchedule(loan);
 
-        BigDecimal totalPrincipal = schedule.stream()
+        BigDecimal totalPrincipal = schedule.rows().stream()
                 .map(AmortizationRow::principalPayment)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
@@ -44,16 +45,16 @@ class AmortizationCalculatorTest {
                 AmortizationType.LINEAR
         );
 
-        List<AmortizationRow> schedule = amortizationCalculator.generateSchedule(loan);
+        AmortizationSchedule schedule = amortizationCalculator.generateSchedule(loan);
 
-        BigDecimal previousPayment = schedule.get(0).payment();
-        for (AmortizationRow row : schedule) {
+        BigDecimal previousPayment = schedule.rows().get(0).payment();
+        for (AmortizationRow row : schedule.rows()) {
             assertTrue(row.payment().compareTo(previousPayment) <= 0,
                     "The payment in a linear schedule must be less than or equal to the previous payment");
             previousPayment = row.payment();
         }
 
-        BigDecimal totalPrincipal = schedule.stream()
+        BigDecimal totalPrincipal = schedule.rows().stream()
                 .map(AmortizationRow::principalPayment)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
@@ -69,8 +70,9 @@ class AmortizationCalculatorTest {
                 AmortizationType.ANNUITY
         );
 
-        List<AmortizationRow> schedule = amortizationCalculator.generateSchedule(loan);
-        BigDecimal closingBalance = schedule.get(schedule.size() - 1).endingBalance();
+        AmortizationSchedule schedule = amortizationCalculator.generateSchedule(loan);
+        BigDecimal closingBalance = schedule.rows().get(schedule.rows().size() - 1).endingBalance();
+
 
         assertEquals(BigDecimal.ZERO.setScale(2, RoundingMode.HALF_UP), closingBalance.setScale(2, RoundingMode.HALF_UP),
                 "The remaining principal after the last payment should be 0");
@@ -85,9 +87,9 @@ class AmortizationCalculatorTest {
                 AmortizationType.ANNUITY
         );
 
-        List<AmortizationRow> schedule = amortizationCalculator.generateSchedule(loan);
+        AmortizationSchedule schedule = amortizationCalculator.generateSchedule(loan);
 
-        for (AmortizationRow row : schedule) {
+        for (AmortizationRow row : schedule.rows()) {
             BigDecimal sum = row.principalPayment().add(row.interestPayment());
             assertEquals(row.payment().setScale(2, RoundingMode.HALF_UP), sum.setScale(2, RoundingMode.HALF_UP),
                     "The payment should equal the sum of principalPayment and interestPayment"
@@ -104,9 +106,9 @@ class AmortizationCalculatorTest {
                 AmortizationType.ANNUITY
         );
 
-        List<AmortizationRow> schedule = amortizationCalculator.generateSchedule(loan);
+        AmortizationSchedule schedule = amortizationCalculator.generateSchedule(loan);
 
-        List<AmortizationRow> expected = List.of(
+        AmortizationSchedule expected = new AmortizationSchedule(List.of(
                 new AmortizationRow(1,  bd("100000.0000"), bd("8560.75"), bd("8144.08"), bd("416.67"), bd("91855.92")),
                 new AmortizationRow(2,  bd("91855.9185"), bd("8560.75"), bd("8178.02"), bd("382.73"), bd("83677.90")),
                 new AmortizationRow(3,  bd("83677.9033"), bd("8560.75"), bd("8212.09"), bd("348.66"), bd("75465.81")),
@@ -119,14 +121,14 @@ class AmortizationCalculatorTest {
                 new AmortizationRow(10, bd("25469.7028"), bd("8560.75"), bd("8454.62"), bd("106.12"), bd("17015.08")),
                 new AmortizationRow(11, bd("17015.0784"), bd("8560.75"), bd("8489.85"), bd("70.90"),  bd("8525.23")),
                 new AmortizationRow(12, bd("8525.2264"),  bd("8560.75"), bd("8525.23"), bd("35.52"),  bd("0.00"))
-        );
+        ));
 
-        assertEquals(expected.size(), schedule.size(), "Schedule size mismatch");
+        assertEquals(expected.rows().size(), schedule.rows().size(), "Schedule size mismatch");
 
-        for (int i = 0; i < expected.size(); i++) {
+        for (int i = 0; i < expected.rows().size(); i++) {
 
-            AmortizationRow actual = schedule.get(i);
-            AmortizationRow exp = expected.get(i);
+            AmortizationRow actual = schedule.rows().get(i);
+            AmortizationRow exp = expected.rows().get(i);
 
             assertEquals(exp.period(), actual.period(), "Period mismatch at row " + (i + 1));
 

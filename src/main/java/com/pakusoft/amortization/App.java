@@ -3,11 +3,11 @@ package com.pakusoft.amortization;
 import com.pakusoft.amortization.application.port.in.GenerateAmortizationScheduleUseCase;
 import com.pakusoft.amortization.application.usecase.GenerateAmortizationSchedule;
 import com.pakusoft.amortization.domain.model.AmortizationRow;
+import com.pakusoft.amortization.domain.model.AmortizationSchedule;
 import com.pakusoft.amortization.domain.model.AmortizationType;
 import com.pakusoft.amortization.domain.model.LoanDetails;
 
 import java.math.BigDecimal;
-import java.util.List;
 
 /**
  * Demo
@@ -25,7 +25,7 @@ public class App
         );
         GenerateAmortizationScheduleUseCase amortizationCalculator = new GenerateAmortizationSchedule();
 
-        List<AmortizationRow> annuitySchedule = amortizationCalculator.generateSchedule(loan);
+        AmortizationSchedule annuitySchedule = amortizationCalculator.generateSchedule(loan);
 
 
 
@@ -38,12 +38,12 @@ public class App
         System.out.println();
 
     }
-    private static void printSchedule(List<AmortizationRow> schedule) {
+    private static void printSchedule(AmortizationSchedule schedule) {
         System.out.printf("%-4s | %-12s | %-12s | %-10s | %-12s | %-12s | %n",
                 "#", "Bal.Start", "Installment", "Interest", "Principal", "Bal.End" );
         System.out.println("-".repeat(79));
 
-        for (AmortizationRow row : schedule) {
+        for (AmortizationRow row : schedule.rows()) {
             System.out.printf("%4d | %12.4f | %12.4f | %10.4f | %12.4f | %12.4f | %n",
                     row.period(),
                     row.beginningBalance(),
@@ -54,13 +54,13 @@ public class App
             );
         }
         // Totals
-        var totalInterest = schedule.stream()
+        var totalInterest = schedule.rows().stream()
                 .map(AmortizationRow::interestPayment)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
-        var totalPrincipal = schedule.stream()
+        var totalPrincipal = schedule.rows().stream()
                 .map(AmortizationRow::principalPayment)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
-        var totalPaid = schedule.stream()
+        var totalPaid = schedule.rows().stream()
                 .map(AmortizationRow::payment)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
@@ -68,7 +68,7 @@ public class App
         System.out.printf("%-4s   %-10s   %-12s   %12.2f   %10.2f   %12.2f%n",
                 "TOT", "", "", totalPaid, totalInterest, totalPrincipal);
         System.out.printf("Final balance: %.2f (should be 0.00)%n",
-                schedule.getLast().endingBalance());
+                schedule.rows().getLast().endingBalance());
 
     }
 }

@@ -1,11 +1,10 @@
 package com.pakusoft.amortization.domain.strategy;
 
-import com.pakusoft.amortization.domain.model.AmortizationRow;
+import com.pakusoft.amortization.domain.model.AmortizationSchedule;
 
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
-import java.util.List;
 
 public abstract class  AmortizationStrategy {
 
@@ -16,7 +15,7 @@ public abstract class  AmortizationStrategy {
         return value.setScale(CURRENCY_SCALE, RoundingMode.HALF_UP);
     }
 
-    public abstract List<AmortizationRow> generateAmortizationSchedule(
+    public abstract AmortizationSchedule generateAmortizationSchedule(
             BigDecimal loanPrincipal,
             BigDecimal annualInterestRate,
             int loanTermYears
