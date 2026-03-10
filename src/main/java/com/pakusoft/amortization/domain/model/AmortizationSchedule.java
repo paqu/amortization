@@ -51,4 +51,12 @@ public record AmortizationSchedule(
     public int years() {
         return rows.size() / 12;
     }
+
+    public AmortizationSummary summary() {
+        return new AmortizationSummary(
+                totalPrincipal(),
+                totalInterest(),
+                totalPayments()
+        );
+    }
 }
