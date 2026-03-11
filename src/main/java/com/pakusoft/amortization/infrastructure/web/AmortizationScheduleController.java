@@ -5,6 +5,7 @@ import com.pakusoft.amortization.domain.model.LoanDetails;
 import com.pakusoft.amortization.infrastructure.web.dto.AmortizationScheduleRequest;
 import com.pakusoft.amortization.infrastructure.web.dto.AmortizationScheduleResponse;
 import com.pakusoft.amortization.infrastructure.web.mapper.AmortizationScheduleMapper;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -18,7 +19,7 @@ public class AmortizationScheduleController {
 
     @PostMapping
     public AmortizationScheduleResponse generateSchedule(
-            @RequestBody AmortizationScheduleRequest request
+         @Valid @RequestBody AmortizationScheduleRequest request
     ) {
 
         LoanDetails loan = new LoanDetails(
