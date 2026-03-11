@@ -4,6 +4,7 @@ import com.pakusoft.amortization.application.port.in.GenerateAmortizationSchedul
 import com.pakusoft.amortization.domain.model.LoanDetails;
 import com.pakusoft.amortization.infrastructure.web.dto.AmortizationScheduleRequest;
 import com.pakusoft.amortization.infrastructure.web.dto.AmortizationScheduleResponse;
+import com.pakusoft.amortization.infrastructure.web.mapper.AmortizationScheduleMapper;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -29,7 +30,7 @@ public class AmortizationScheduleController {
         );
         var schedule = useCase.generateSchedule(loan);
 
-        return AmortizationScheduleResponse.from(schedule);
+        return AmortizationScheduleMapper.toResponse(schedule);
     }
 }
 
