@@ -6,6 +6,7 @@ import com.pakusoft.amortization.infrastructure.web.dto.AmortizationScheduleRequ
 import com.pakusoft.amortization.infrastructure.web.dto.AmortizationScheduleResponse;
 import com.pakusoft.amortization.infrastructure.web.mapper.AmortizationScheduleMapper;
 import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -18,7 +19,7 @@ public class AmortizationScheduleController {
     }
 
     @PostMapping
-    public AmortizationScheduleResponse generateSchedule(
+    public ResponseEntity<AmortizationScheduleResponse> generateSchedule(
          @Valid @RequestBody AmortizationScheduleRequest request
     ) {
 
@@ -31,7 +32,7 @@ public class AmortizationScheduleController {
         );
         var schedule = useCase.generateSchedule(loan);
 
-        return AmortizationScheduleMapper.toResponse(schedule);
+        return ResponseEntity.ok(AmortizationScheduleMapper.toResponse(schedule));
     }
 }
 
