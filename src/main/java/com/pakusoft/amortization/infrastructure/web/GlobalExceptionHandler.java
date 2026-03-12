@@ -1,5 +1,6 @@
 package com.pakusoft.amortization.infrastructure.web;
 
+import com.pakusoft.amortization.domain.exception.InvalidLoanDetailsException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -29,6 +30,16 @@ public class GlobalExceptionHandler {
         return problem;
     }
 
+    @ExceptionHandler(InvalidLoanDetailsException.class)
+    public ProblemDetail handleInvalidLoanDetails(InvalidLoanDetailsException ex) {
+
+        ProblemDetail problem = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
+
+        problem.setTitle("Invalid loan details");
+        problem.setDetail(ex.getMessage());
+
+        return problem;
+    }
 
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleAll(Exception ex, WebRequest request) {
